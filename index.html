@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerenciador de Tarefas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>📋 Minhas Tarefas</h1>
+      <p class="app__subtitle">Organize seu dia com prioridades, filtros e busca.</p>
+    </header>
+
+    <form id="form-tarefa" class="form" autocomplete="off">
+      <input id="input-titulo" type="text" placeholder="O que você precisa fazer?" maxlength="120" required />
+      <select id="select-prioridade" aria-label="Prioridade">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+      </select>
+      <button type="submit">Adicionar</button>
+    </form>
+
+    <section class="toolbar">
+      <input id="input-busca" type="search" placeholder="🔍 Buscar tarefa..." aria-label="Buscar tarefa" />
+      <div class="filtros" role="group" aria-label="Filtros">
+        <button class="filtro ativo" data-filtro="todas">Todas</button>
+        <button class="filtro" data-filtro="pendentes">Pendentes</button>
+        <button class="filtro" data-filtro="concluidas">Concluídas</button>
+      </div>
+    </section>
+
+    <section class="progresso" aria-live="polite">
+      <div class="progresso__barra"><div id="barra" class="progresso__preenchido"></div></div>
+      <span id="texto-progresso">0 de 0 concluídas</span>
+    </section>
+
+    <ul id="lista" class="lista"></ul>
+    <p id="vazio" class="vazio">Nenhuma tarefa por aqui. Que tal adicionar uma? ✨</p>
+
+    <footer class="app__footer">
+      <button id="limpar-concluidas" class="link">Limpar concluídas</button>
+      <span>Dica: dê dois cliques no texto para editar</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
