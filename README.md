@@ -45,4 +45,4 @@ cd gerenciador-de-tarefas
 
 ---
 
-Feito por [Brendo Alves](https://www.linkedin.com/in/brendo-alves-7428b22b8/)
+Feito por [Brendo Lima](https://www.linkedin.com/in/brendo-alves-7428b22b8/)
