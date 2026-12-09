@@ -2,7 +2,7 @@
 
 Aplicação web para organizar tarefas do dia a dia, feita com **HTML, CSS e JavaScript puro** (sem frameworks e sem dependências).
 
-🔗 **Demo ao vivo:** https://breeenn.github.io/gerenciador-de-tarefas/
+🔗 **Demo ao vivo:** https://brendodevv.github.io/gerenciador-de-tarefas/
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
@@ -30,7 +30,7 @@ Aplicação web para organizar tarefas do dia a dia, feita com **HTML, CSS e Jav
 ## ▶️ Como executar
 
 ```bash
-git clone https://github.com/BreeeNN/gerenciador-de-tarefas.git
+git clone https://github.com/BrendoDevv/gerenciador-de-tarefas.git
 cd gerenciador-de-tarefas
 # abra o arquivo index.html no navegador
 ```
