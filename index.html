@@ -3,48 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gerenciador de tarefas com prioridades, filtros e busca." />
   <title>Gerenciador de Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <header class="app__header">
-      <h1>📋 Minhas Tarefas</h1>
-      <p class="app__subtitle">Organize seu dia com prioridades, filtros e busca.</p>
-    </header>
+  <header class="barra">
+    <div class="barra__interna">
+      <div class="marca">
+        <svg class="marca__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
+        <span>Tarefas</span>
+      </div>
+      <p id="hoje" class="hoje"></p>
+    </div>
+  </header>
 
-    <form id="form-tarefa" class="form" autocomplete="off">
-      <input id="input-titulo" type="text" placeholder="O que você precisa fazer?" maxlength="120" required />
-      <select id="select-prioridade" aria-label="Prioridade">
-        <option value="baixa">Baixa</option>
-        <option value="media" selected>Média</option>
-        <option value="alta">Alta</option>
+  <main class="pagina">
+    <form id="form-tarefa" class="compositor" autocomplete="off">
+      <label for="input-titulo" class="sr">Nova tarefa</label>
+      <input id="input-titulo" type="text" placeholder="Adicionar uma tarefa" maxlength="120" required />
+      <label for="select-prioridade" class="sr">Prioridade</label>
+      <select id="select-prioridade">
+        <option value="alta">Prioridade alta</option>
+        <option value="media" selected>Prioridade média</option>
+        <option value="baixa">Prioridade baixa</option>
       </select>
-      <button type="submit">Adicionar</button>
+      <button class="botao botao--primario" type="submit">Adicionar</button>
     </form>
 
-    <section class="toolbar">
-      <input id="input-busca" type="search" placeholder="🔍 Buscar tarefa..." aria-label="Buscar tarefa" />
-      <div class="filtros" role="group" aria-label="Filtros">
-        <button class="filtro ativo" data-filtro="todas">Todas</button>
-        <button class="filtro" data-filtro="pendentes">Pendentes</button>
-        <button class="filtro" data-filtro="concluidas">Concluídas</button>
+    <section class="ferramentas">
+      <div class="segmentos" role="group" aria-label="Filtrar tarefas">
+        <button class="filtro ativo" type="button" data-filtro="todas" aria-pressed="true">Todas <span id="n-todas" class="contagem">0</span></button>
+        <button class="filtro" type="button" data-filtro="pendentes" aria-pressed="false">Pendentes <span id="n-pendentes" class="contagem">0</span></button>
+        <button class="filtro" type="button" data-filtro="concluidas" aria-pressed="false">Concluídas <span id="n-concluidas" class="contagem">0</span></button>
       </div>
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span class="sr">Buscar tarefa</span>
+        <input id="input-busca" type="search" placeholder="Buscar" />
+      </label>
     </section>
 
     <section class="progresso" aria-live="polite">
+      <span id="texto-progresso">Nenhuma tarefa</span>
       <div class="progresso__barra"><div id="barra" class="progresso__preenchido"></div></div>
-      <span id="texto-progresso">0 de 0 concluídas</span>
     </section>
 
-    <ul id="lista" class="lista"></ul>
-    <p id="vazio" class="vazio">Nenhuma tarefa por aqui. Que tal adicionar uma? ✨</p>
+    <div id="lista" class="lista"></div>
+    <p id="vazio" class="vazio">Nenhuma tarefa ainda. Escreva a primeira no campo acima.</p>
 
-    <footer class="app__footer">
-      <button id="limpar-concluidas" class="link">Limpar concluídas</button>
-      <span>Dica: dê dois cliques no texto para editar</span>
+    <footer class="acoes">
+      <span class="dica">Clique duas vezes em uma tarefa para editar. Enter salva, Esc cancela.</span>
+      <button id="limpar-concluidas" class="botao botao--texto" type="button">Limpar concluídas</button>
     </footer>
   </main>
+
+  <footer class="rodape">
+    Desenvolvido por <a href="https://github.com/BrendoDevv">Brendo Lima</a> com HTML, CSS e JavaScript. As tarefas ficam salvas apenas no seu navegador.
+  </footer>
 
   <script src="script.js"></script>
 </body>
